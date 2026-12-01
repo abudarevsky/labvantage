@@ -82,11 +82,21 @@ Each semantic lookup reads vectors only for eligible chunks and batch-embeds cac
 
 Set `SOP_RETRIEVAL_BACKEND=lexic` to select the original offline retrieval. Fake evaluation uses lexical retrieval explicitly. Semantic results use an initial cosine cutoff of 0.30 for questions without an explicit section reference.
 
-`validate_parameter` takes a criterion ID, parameter, numeric value, and unit. It checks the original question and compares values with `Decimal`. Both retrieval backends share the same in-memory criteria catalog.
+## Validation index
 
-At startup, the app checks for each tenant's `criteria.json` beside its `sops/` directory. If the file exists, the app loads its rules. If the file is missing, the app generates it from the first SOP scan. SOP changes leave the saved catalog in place. Delete the file to regenerate it on the next load, or maintain it through a separate workflow. A Markdown table with `Parameter`, `Acceptable Range`, and `Unit` columns can supply numeric criteria. The parser supports inclusive ranges, one-sided comparisons, and conditions written as part of the parameter, such as `pH (at 25°C)`. Qualitative limits and columns for alert limits, action limits, or calibration tolerances are outside this format. Each effective criterion records its source SOP, revision, section, and file hash.
+`criteria.json` is a tenant-specific index of numeric acceptance rules derived from SOPs. Each rule records the parameter, aliases, units, applicable context and measurement conditions, numeric bounds and whether the endpoints are inclusive, and the source SOP ID, revision, section, and file hash. For example, the buffer pH rule records an inclusive range of **7.35–7.45 at 25 °C** from SOP-201 revision 3, §4.2.
 
-The bundled criteria are generated from the SOPs without a hand-authored catalog. Shared vocabulary supplies common parameter and unit aliases. Scope comes from each SOP's title and section heading. For tables that omit units, the parser accepts a single temperature scale explicitly used in that SOP and recognizes percent-format relative humidity when the numeric bounds are within 0–100 and at least one exceeds 1. For other missing units or unsupported limit formats, specify the unit and use a supported table in the SOP, or supply a curated catalog.
+Both retrieval backends return SOP evidence. The `validate_parameter` tool uses the same criteria index with either backend. It resolves a single applicable rule against the original question and compares the reported value with its bounds using `Decimal`.
+
+### Demo generation and testing
+
+At startup, the app looks for `criteria.json` beside the active tenant's `sops/` directory. When the file is absent, the first SOP scan generates and saves it. Subsequent runs reuse the saved list. SOP changes leave it in place. Delete the file to regenerate it on the next run.
+
+For the bundled demo, a deterministic parser extracts numeric ranges and one-sided comparisons from Markdown acceptance tables. It reads conditions such as `pH (at 25°C)`, derives context from the SOP title and section heading, and uses shared parameter and unit aliases. A few documented conventions cover omitted units in the demo tables, such as a single temperature scale explicitly used in the SOP. Prose-only limits, qualitative checks, alert and action thresholds, and calibration tolerances are outside this extractor's scope. The tests use the bundled SOPs to exercise generation, reuse, and numeric validation without an extraction model.
+
+### Suggested maintenance workflow
+
+Handle index maintenance as a separate step in the SOP approval and publication process. When a tenant approves or retires a revision, extract candidate rules from the affected SOPs and compare them with the current index. Have a qualified reviewer verify changed bounds, units, measurement conditions, and exact citations against the approved source. Run boundary, ambiguity, and regression tests, then publish the updated tenant index as a versioned artifact. Keep the approved SOP revision and review record with the published index so decisions remain traceable.
 
 ## Response and audit fields
 
