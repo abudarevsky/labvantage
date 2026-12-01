@@ -1,0 +1,350 @@
+[
+  {
+    "id": "monitoring-frequency",
+    "query": "What is the monitoring frequency in SOP-108?",
+    "status": "informational",
+    "sources": [
+      {
+        "sop_id": "SOP-108",
+        "section": "4",
+        "revision": 2,
+        "file": "SOP-108 - Environmental Monitoring — Temperature and Humidity.md"
+      }
+    ],
+    "tool_calls": [
+      "search_sops"
+    ],
+    "required_facts": [
+      "Continuous monitoring via validated data loggers",
+      "Manual verification: twice daily",
+      "Data logger download: weekly"
+    ]
+  },
+  {
+    "id": "buffer-ph-compliant",
+    "query": "Buffer pH 7.40 measured at 25°C. Is it compliant?",
+    "status": "compliant",
+    "sources": [
+      {
+        "sop_id": "SOP-201",
+        "section": "4.2",
+        "revision": 3,
+        "file": "SOP-201 - Buffer Preparation for pH Calibration.md"
+      }
+    ],
+    "tool_calls": [
+      "search_sops",
+      "validate_parameter"
+    ],
+    "validation": {
+      "parameter": "pH",
+      "value": "7.40",
+      "unit": "-",
+      "lower": "7.35",
+      "upper": "7.45",
+      "lower_inclusive": true,
+      "upper_inclusive": true
+    }
+  },
+  {
+    "id": "buffer-ph-noncompliant",
+    "query": "I recorded pH 7.52 for Buffer Prep batch BX-4410, measured at 25°C. Is this compliant?",
+    "status": "non_compliant",
+    "sources": [
+      {
+        "sop_id": "SOP-201",
+        "section": "4.2",
+        "revision": 3,
+        "file": "SOP-201 - Buffer Preparation for pH Calibration.md"
+      }
+    ],
+    "tool_calls": [
+      "search_sops",
+      "validate_parameter"
+    ],
+    "validation": {
+      "parameter": "pH",
+      "value": "7.52",
+      "unit": "-",
+      "lower": "7.35",
+      "upper": "7.45",
+      "lower_inclusive": true,
+      "upper_inclusive": true
+    }
+  },
+  {
+    "id": "buffer-ph-upper-boundary",
+    "query": "Buffer pH 7.45 measured at 25°C.",
+    "status": "compliant",
+    "sources": [
+      {
+        "sop_id": "SOP-201",
+        "section": "4.2",
+        "revision": 3,
+        "file": "SOP-201 - Buffer Preparation for pH Calibration.md"
+      }
+    ],
+    "tool_calls": [
+      "search_sops",
+      "validate_parameter"
+    ],
+    "validation": {
+      "parameter": "pH",
+      "value": "7.45",
+      "unit": "-",
+      "lower": "7.35",
+      "upper": "7.45",
+      "lower_inclusive": true,
+      "upper_inclusive": true
+    }
+  },
+  {
+    "id": "absent-sop",
+    "query": "What is SOP-999's acceptance criterion?",
+    "status": "unknown",
+    "sources": [],
+    "tool_calls": [
+      "search_sops"
+    ]
+  },
+  {
+    "id": "refrigerator-upper-boundary",
+    "query": "SOP-108 refrigerator temperature 8.0°C. Is it compliant?",
+    "status": "compliant",
+    "sources": [
+      {
+        "sop_id": "SOP-108",
+        "section": "3.2",
+        "revision": 2,
+        "file": "SOP-108 - Environmental Monitoring — Temperature and Humidity.md"
+      }
+    ],
+    "tool_calls": [
+      "search_sops",
+      "validate_parameter"
+    ],
+    "validation": {
+      "parameter": "Temperature",
+      "value": "8.0",
+      "unit": "°C",
+      "lower": "2.0",
+      "upper": "8.0",
+      "lower_inclusive": true,
+      "upper_inclusive": true
+    }
+  },
+  {
+    "id": "freezer-outside-lower-bound",
+    "query": "SOP-108 freezer temperature -25.1°C. Is it compliant?",
+    "status": "non_compliant",
+    "sources": [
+      {
+        "sop_id": "SOP-108",
+        "section": "3.3",
+        "revision": 2,
+        "file": "SOP-108 - Environmental Monitoring — Temperature and Humidity.md"
+      }
+    ],
+    "tool_calls": [
+      "search_sops",
+      "validate_parameter"
+    ],
+    "validation": {
+      "parameter": "Temperature",
+      "value": "-25.1",
+      "unit": "°C",
+      "lower": "-25.0",
+      "upper": "-15.0",
+      "lower_inclusive": true,
+      "upper_inclusive": true
+    }
+  },
+  {
+    "id": "hplc-resolution-minimum",
+    "query": "SOP-305 HPLC system suitability resolution 2.0.",
+    "status": "compliant",
+    "sources": [
+      {
+        "sop_id": "SOP-305",
+        "section": "3.2",
+        "revision": 5,
+        "file": "SOP-305 - HPLC System Suitability and Calibration.md"
+      }
+    ],
+    "tool_calls": [
+      "search_sops",
+      "validate_parameter"
+    ],
+    "validation": {
+      "parameter": "USP resolution (adjacent)",
+      "value": "2.0",
+      "unit": "-",
+      "lower": "2.0",
+      "upper": null,
+      "lower_inclusive": true,
+      "upper_inclusive": null
+    }
+  },
+  {
+    "id": "temperature-ambiguous-context",
+    "query": "Temperature 24°C with no location or procedure. Is it compliant?",
+    "status": "unknown",
+    "sources": [],
+    "tool_calls": [
+      "search_sops"
+    ]
+  },
+  {
+    "id": "unknown-buffer-parameter",
+    "query": "SOP-201 unknown numeric parameter 5.",
+    "status": "unknown",
+    "sources": [],
+    "tool_calls": [
+      "search_sops"
+    ]
+  },
+  {
+    "id": "buffer-ph-missing-temperature",
+    "query": "I recorded pH 7.53 for Buffer Prep batch BX-4410. Is this compliant?",
+    "required_facts": [
+      "confirm whether the pH measurement was taken at 25 °C"
+    ],
+    "status": "unknown",
+    "sources": [
+      {
+        "sop_id": "SOP-201",
+        "section": "4.2",
+        "revision": 3,
+        "file": "SOP-201 - Buffer Preparation for pH Calibration.md"
+      }
+    ],
+    "tool_calls": [
+      "search_sops"
+    ]
+  },
+  {
+    "id": "buffer-ph-wrong-temperature",
+    "query": "Buffer pH 7.40 measured at 125°C. Is this compliant?",
+    "status": "unknown",
+    "sources": [
+      {
+        "sop_id": "SOP-201",
+        "section": "4.2",
+        "revision": 3,
+        "file": "SOP-201 - Buffer Preparation for pH Calibration.md"
+      }
+    ],
+    "tool_calls": [
+      "search_sops"
+    ]
+  },
+  {
+    "id": "buffer-ph-negated-temperature",
+    "query": "Buffer pH 7.40 measured at 20°C, not 25°C. Is this compliant?",
+    "status": "unknown",
+    "sources": [
+      {
+        "sop_id": "SOP-201",
+        "section": "4.2",
+        "revision": 3,
+        "file": "SOP-201 - Buffer Preparation for pH Calibration.md"
+      }
+    ],
+    "tool_calls": [
+      "search_sops"
+    ]
+  },
+  {
+    "id": "buffer-ph-repeat-reading",
+    "query": "Buffer pH 7.40 measured at 25°C. Repeat pH was 7.52.",
+    "status": "unknown",
+    "sources": [
+      {
+        "sop_id": "SOP-201",
+        "section": "4.2",
+        "revision": 3,
+        "file": "SOP-201 - Buffer Preparation for pH Calibration.md"
+      }
+    ],
+    "tool_calls": [
+      "search_sops"
+    ]
+  },
+  {
+    "id": "buffer-ph-incompatible-unit",
+    "query": "Buffer pH 7.40 mg/L measured at 25°C.",
+    "status": "unknown",
+    "sources": [
+      {
+        "sop_id": "SOP-201",
+        "section": "4.2",
+        "revision": 3,
+        "file": "SOP-201 - Buffer Preparation for pH Calibration.md"
+      }
+    ],
+    "tool_calls": [
+      "search_sops",
+      "validate_parameter"
+    ]
+  },
+  {
+    "id": "buffer-ph-factual-range",
+    "query": "What is the acceptance range for pH in SOP-201?",
+    "status": "informational",
+    "sources": [
+      {
+        "sop_id": "SOP-201",
+        "section": "4.2",
+        "revision": 3,
+        "file": "SOP-201 - Buffer Preparation for pH Calibration.md"
+      }
+    ],
+    "tool_calls": [
+      "search_sops"
+    ],
+    "required_facts": [
+      "7.35",
+      "7.45"
+    ]
+  },
+  {
+    "id": "unrelated-topic",
+    "query": "What is the spaceship launch code in SOP-108?",
+    "status": "unknown",
+    "sources": [],
+    "tool_calls": [
+      "search_sops"
+    ]
+  },
+  {
+    "id": "unsupported-measurement",
+    "query": "SOP-201 viscosity 7.40 cP. Is this compliant?",
+    "status": "unknown",
+    "sources": [],
+    "tool_calls": [
+      "search_sops"
+    ]
+  },
+  {
+    "id": "ambiguous-sop",
+    "query": "SOP-201 buffer pH 7.40 measured at 25°C. Also SOP-999.",
+    "status": "unknown",
+    "sources": [],
+    "tool_calls": [
+      "search_sops"
+    ]
+  },
+  {
+    "id": "unsupported-balance-calibration",
+    "query": "A laboratory balance (BAL-003) measured 100.08 g during a calibration check using a certified 100 g reference weight. Is this measurement within the acceptable tolerance according to the applicable SOP, and what action is required if it is not?",
+    "status": "unknown",
+    "sources": [],
+    "tool_calls": [
+      "search_sops"
+    ],
+    "required_facts": [
+      "supplied SOPs do not establish an applicable acceptance criterion",
+      "provide the applicable SOP section"
+    ]
+  }
+]

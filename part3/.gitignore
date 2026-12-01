@@ -20,5 +20,5 @@ reports/
 # Generated tenant validation catalog
 # /data/criteria.json
 # /data/tenants/*/criteria.json
-evals
+# evals
 specs/
