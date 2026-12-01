@@ -1,0 +1,420 @@
+{
+  "criteria": [
+    {
+      "id": "SOP-108-r2-3.1-temperature",
+      "sop_id": "SOP-108",
+      "revision": 2,
+      "section": "3.1",
+      "parameter": "Temperature",
+      "aliases": [
+        "Temperature",
+        "temp"
+      ],
+      "context": "Environmental Monitoring — Temperature and Humidity · Laboratory Areas",
+      "context_tokens": [
+        "lab area",
+        "laboratory area"
+      ],
+      "unit": "°C",
+      "unit_aliases": [
+        "°C",
+        "ºc",
+        "c",
+        "celsius",
+        "degc"
+      ],
+      "unit_optional": false,
+      "scope": "Environmental Monitoring — Temperature and Humidity",
+      "source_file": "SOP-108 - Environmental Monitoring — Temperature and Humidity.md",
+      "source_sha256": "ac4d1273f351044601deb3c228ac4e71fb1f19429d3122a7af8003e8fd4f793b",
+      "lower": "20.0",
+      "upper": "25.0",
+      "lower_inclusive": true,
+      "upper_inclusive": true
+    },
+    {
+      "id": "SOP-108-r2-3.1-relative-humidity",
+      "sop_id": "SOP-108",
+      "revision": 2,
+      "section": "3.1",
+      "parameter": "Relative Humidity",
+      "aliases": [
+        "Relative Humidity",
+        "humidity",
+        "RH"
+      ],
+      "context": "Environmental Monitoring — Temperature and Humidity · Laboratory Areas",
+      "context_tokens": [
+        "lab area",
+        "laboratory area",
+        "sop-108"
+      ],
+      "unit": "%",
+      "unit_aliases": [
+        "%",
+        "percent",
+        "percentage"
+      ],
+      "unit_optional": false,
+      "scope": "Environmental Monitoring — Temperature and Humidity",
+      "source_file": "SOP-108 - Environmental Monitoring — Temperature and Humidity.md",
+      "source_sha256": "ac4d1273f351044601deb3c228ac4e71fb1f19429d3122a7af8003e8fd4f793b",
+      "lower": "30",
+      "upper": "60",
+      "lower_inclusive": true,
+      "upper_inclusive": true
+    },
+    {
+      "id": "SOP-108-r2-3.2-temperature",
+      "sop_id": "SOP-108",
+      "revision": 2,
+      "section": "3.2",
+      "parameter": "Temperature",
+      "aliases": [
+        "Temperature",
+        "temp"
+      ],
+      "context": "Environmental Monitoring — Temperature and Humidity · Cold Storage (2–8°C Refrigerators)",
+      "context_tokens": [
+        "cold storage",
+        "fridge",
+        "refrigerator"
+      ],
+      "unit": "°C",
+      "unit_aliases": [
+        "°C",
+        "ºc",
+        "c",
+        "celsius",
+        "degc"
+      ],
+      "unit_optional": false,
+      "scope": "Environmental Monitoring — Temperature and Humidity",
+      "source_file": "SOP-108 - Environmental Monitoring — Temperature and Humidity.md",
+      "source_sha256": "ac4d1273f351044601deb3c228ac4e71fb1f19429d3122a7af8003e8fd4f793b",
+      "lower": "2.0",
+      "upper": "8.0",
+      "lower_inclusive": true,
+      "upper_inclusive": true
+    },
+    {
+      "id": "SOP-108-r2-3.3-temperature",
+      "sop_id": "SOP-108",
+      "revision": 2,
+      "section": "3.3",
+      "parameter": "Temperature",
+      "aliases": [
+        "Temperature",
+        "temp"
+      ],
+      "context": "Environmental Monitoring — Temperature and Humidity · Freezer Storage (-25 to -15°C)",
+      "context_tokens": [
+        "freezer",
+        "freezing"
+      ],
+      "unit": "°C",
+      "unit_aliases": [
+        "°C",
+        "ºc",
+        "c",
+        "celsius",
+        "degc"
+      ],
+      "unit_optional": false,
+      "scope": "Environmental Monitoring — Temperature and Humidity",
+      "source_file": "SOP-108 - Environmental Monitoring — Temperature and Humidity.md",
+      "source_sha256": "ac4d1273f351044601deb3c228ac4e71fb1f19429d3122a7af8003e8fd4f793b",
+      "lower": "-25.0",
+      "upper": "-15.0",
+      "lower_inclusive": true,
+      "upper_inclusive": true
+    },
+    {
+      "id": "SOP-201-r3-4.2-ph-25c",
+      "sop_id": "SOP-201",
+      "revision": 3,
+      "section": "4.2",
+      "parameter": "pH",
+      "aliases": [
+        "pH",
+        "acidity",
+        "buffer pH"
+      ],
+      "context": "Buffer Preparation for pH Calibration · Acceptance Criteria",
+      "context_tokens": [],
+      "unit": "-",
+      "unit_aliases": [
+        "-",
+        "dimensionless",
+        "none"
+      ],
+      "unit_optional": true,
+      "scope": "Buffer Preparation for pH Calibration",
+      "source_file": "SOP-201 - Buffer Preparation for pH Calibration.md",
+      "source_sha256": "d7d571f55f8b8489d1ed0b19f74e737e44b22901b36b71075af803f7ad7667ab",
+      "lower": "7.35",
+      "upper": "7.45",
+      "lower_inclusive": true,
+      "upper_inclusive": true,
+      "measurement_condition": {
+        "value": "25",
+        "unit": "°C",
+        "unit_aliases": [
+          "°C",
+          "ºc",
+          "c",
+          "celsius",
+          "degc"
+        ]
+      }
+    },
+    {
+      "id": "SOP-201-r3-4.2-conductivity",
+      "sop_id": "SOP-201",
+      "revision": 3,
+      "section": "4.2",
+      "parameter": "Conductivity",
+      "aliases": [
+        "Conductivity",
+        "conductance"
+      ],
+      "context": "Buffer Preparation for pH Calibration · Acceptance Criteria",
+      "context_tokens": [
+        "buffer",
+        "sop-201"
+      ],
+      "unit": "µS/cm",
+      "unit_aliases": [
+        "µS/cm",
+        "μs/cm",
+        "us/cm",
+        "µs cm-1"
+      ],
+      "unit_optional": false,
+      "scope": "Buffer Preparation for pH Calibration",
+      "source_file": "SOP-201 - Buffer Preparation for pH Calibration.md",
+      "source_sha256": "d7d571f55f8b8489d1ed0b19f74e737e44b22901b36b71075af803f7ad7667ab",
+      "lower": "1200",
+      "upper": "1800",
+      "lower_inclusive": true,
+      "upper_inclusive": true
+    },
+    {
+      "id": "SOP-201-r3-4.2-temperature",
+      "sop_id": "SOP-201",
+      "revision": 3,
+      "section": "4.2",
+      "parameter": "Temperature",
+      "aliases": [
+        "Temperature",
+        "temp"
+      ],
+      "context": "Buffer Preparation for pH Calibration · Acceptance Criteria",
+      "context_tokens": [
+        "buffer",
+        "sop-201"
+      ],
+      "unit": "°C",
+      "unit_aliases": [
+        "°C",
+        "ºc",
+        "c",
+        "celsius",
+        "degc"
+      ],
+      "unit_optional": false,
+      "scope": "Buffer Preparation for pH Calibration",
+      "source_file": "SOP-201 - Buffer Preparation for pH Calibration.md",
+      "source_sha256": "d7d571f55f8b8489d1ed0b19f74e737e44b22901b36b71075af803f7ad7667ab",
+      "lower": "23.0",
+      "upper": "27.0",
+      "lower_inclusive": true,
+      "upper_inclusive": true
+    },
+    {
+      "id": "SOP-305-r5-3.2-retention-time-rsd",
+      "sop_id": "SOP-305",
+      "revision": 5,
+      "section": "3.2",
+      "parameter": "Retention time RSD",
+      "aliases": [
+        "Retention time RSD",
+        "retention-time RSD",
+        "RT RSD"
+      ],
+      "context": "HPLC System Suitability and Calibration · Acceptance Criteria",
+      "context_tokens": [
+        "hplc",
+        "sop-305"
+      ],
+      "unit": "%",
+      "unit_aliases": [
+        "%",
+        "percent",
+        "percentage"
+      ],
+      "unit_optional": false,
+      "scope": "HPLC System Suitability and Calibration",
+      "source_file": "SOP-305 - HPLC System Suitability and Calibration.md",
+      "source_sha256": "8a1dfac2cc524ac59ac2f235ee4e0542d0865d50c7735c737c1ae2561600bfaf",
+      "lower": null,
+      "upper": "1.0",
+      "lower_inclusive": null,
+      "upper_inclusive": true
+    },
+    {
+      "id": "SOP-305-r5-3.2-peak-area-rsd",
+      "sop_id": "SOP-305",
+      "revision": 5,
+      "section": "3.2",
+      "parameter": "Peak area RSD",
+      "aliases": [
+        "Peak area RSD",
+        "area RSD"
+      ],
+      "context": "HPLC System Suitability and Calibration · Acceptance Criteria",
+      "context_tokens": [
+        "hplc",
+        "sop-305"
+      ],
+      "unit": "%",
+      "unit_aliases": [
+        "%",
+        "percent",
+        "percentage"
+      ],
+      "unit_optional": false,
+      "scope": "HPLC System Suitability and Calibration",
+      "source_file": "SOP-305 - HPLC System Suitability and Calibration.md",
+      "source_sha256": "8a1dfac2cc524ac59ac2f235ee4e0542d0865d50c7735c737c1ae2561600bfaf",
+      "lower": null,
+      "upper": "2.0",
+      "lower_inclusive": null,
+      "upper_inclusive": true
+    },
+    {
+      "id": "SOP-305-r5-3.2-usp-tailing-factor",
+      "sop_id": "SOP-305",
+      "revision": 5,
+      "section": "3.2",
+      "parameter": "USP tailing factor",
+      "aliases": [
+        "USP tailing factor",
+        "tailing factor",
+        "tailing"
+      ],
+      "context": "HPLC System Suitability and Calibration · Acceptance Criteria",
+      "context_tokens": [
+        "hplc",
+        "sop-305"
+      ],
+      "unit": "-",
+      "unit_aliases": [
+        "-",
+        "dimensionless",
+        "none"
+      ],
+      "unit_optional": true,
+      "scope": "HPLC System Suitability and Calibration",
+      "source_file": "SOP-305 - HPLC System Suitability and Calibration.md",
+      "source_sha256": "8a1dfac2cc524ac59ac2f235ee4e0542d0865d50c7735c737c1ae2561600bfaf",
+      "lower": "0.8",
+      "upper": "1.5",
+      "lower_inclusive": true,
+      "upper_inclusive": true
+    },
+    {
+      "id": "SOP-305-r5-3.2-usp-resolution-adjacent",
+      "sop_id": "SOP-305",
+      "revision": 5,
+      "section": "3.2",
+      "parameter": "USP resolution (adjacent)",
+      "aliases": [
+        "USP resolution (adjacent)",
+        "USP resolution",
+        "resolution",
+        "adjacent resolution"
+      ],
+      "context": "HPLC System Suitability and Calibration · Acceptance Criteria",
+      "context_tokens": [
+        "hplc",
+        "sop-305"
+      ],
+      "unit": "-",
+      "unit_aliases": [
+        "-",
+        "dimensionless",
+        "none"
+      ],
+      "unit_optional": true,
+      "scope": "HPLC System Suitability and Calibration",
+      "source_file": "SOP-305 - HPLC System Suitability and Calibration.md",
+      "source_sha256": "8a1dfac2cc524ac59ac2f235ee4e0542d0865d50c7735c737c1ae2561600bfaf",
+      "lower": "2.0",
+      "upper": null,
+      "lower_inclusive": true,
+      "upper_inclusive": null
+    },
+    {
+      "id": "SOP-305-r5-3.2-theoretical-plates",
+      "sop_id": "SOP-305",
+      "revision": 5,
+      "section": "3.2",
+      "parameter": "Theoretical plates",
+      "aliases": [
+        "Theoretical plates",
+        "plate count",
+        "plates"
+      ],
+      "context": "HPLC System Suitability and Calibration · Acceptance Criteria",
+      "context_tokens": [
+        "hplc",
+        "sop-305"
+      ],
+      "unit": "-",
+      "unit_aliases": [
+        "-",
+        "dimensionless",
+        "none"
+      ],
+      "unit_optional": true,
+      "scope": "HPLC System Suitability and Calibration",
+      "source_file": "SOP-305 - HPLC System Suitability and Calibration.md",
+      "source_sha256": "8a1dfac2cc524ac59ac2f235ee4e0542d0865d50c7735c737c1ae2561600bfaf",
+      "lower": "2000",
+      "upper": null,
+      "lower_inclusive": true,
+      "upper_inclusive": null
+    },
+    {
+      "id": "SOP-305-r5-3.2-system-suitability-injections",
+      "sop_id": "SOP-305",
+      "revision": 5,
+      "section": "3.2",
+      "parameter": "System suitability injections",
+      "aliases": [
+        "System suitability injections",
+        "suitability injections",
+        "injections"
+      ],
+      "context": "HPLC System Suitability and Calibration · Acceptance Criteria",
+      "context_tokens": [
+        "hplc",
+        "sop-305"
+      ],
+      "unit": "count",
+      "unit_aliases": [
+        "count",
+        "counts"
+      ],
+      "unit_optional": true,
+      "scope": "HPLC System Suitability and Calibration",
+      "source_file": "SOP-305 - HPLC System Suitability and Calibration.md",
+      "source_sha256": "8a1dfac2cc524ac59ac2f235ee4e0542d0865d50c7735c737c1ae2561600bfaf",
+      "lower": "5",
+      "upper": null,
+      "lower_inclusive": true,
+      "upper_inclusive": null
+    }
+  ]
+}
