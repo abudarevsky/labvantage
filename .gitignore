@@ -18,8 +18,8 @@ reports/
 **/sops/.embeddings/
 
 # Generated tenant validation catalog
-/data/criteria.json
-/data/tenants/*/criteria.json
+# /data/criteria.json
+# /data/tenants/*/criteria.json
 evals
 specs/
 .DS_Store
